@@ -1,0 +1,7 @@
+{
+  "name": "errors-flags-metrics-one-key",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "devDependencies": { "tsx": "^4" }
+}
