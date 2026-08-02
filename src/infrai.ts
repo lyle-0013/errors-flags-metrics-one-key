@@ -26,9 +26,14 @@ export const infrai = {
   },
   flags: {
     set: (p: Record<string, unknown>) => call("POST", "/v1/flags/set", p),
-    // GET with the key on the PATH; returns a plain boolean.
-    is_enabled: (key: string, userId?: string) =>
-      call<boolean>("GET", `/v1/flags/is_enabled/${enc(key)}` + (userId ? `?user_id=${enc(userId)}` : "")),
+    // GET with the key on the PATH; unwrap the evaluation result to a boolean.
+    is_enabled: async (key: string, userId?: string) => {
+      const result = await call<{ value: boolean }>(
+        "GET",
+        `/v1/flags/is_enabled/${enc(key)}` + (userId ? `?user_id=${enc(userId)}` : ""),
+      );
+      return result.value;
+    },
   },
   metrics: {
     report: (p: Record<string, unknown>) => call("POST", "/v1/metrics/report", p),
