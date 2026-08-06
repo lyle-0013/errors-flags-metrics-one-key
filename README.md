@@ -11,14 +11,11 @@ export INFRAI_API_KEY=... # get a key at https://infrai.cc
 npx tsx src/app.ts
 ```
 
-The example first seeds the `errors_flags_metrics_example_checkout` flag, then evaluates it, reports a
-metric, and captures the intentionally invalid checkout amount.
-
 ## How it does it
 
 One request path, three signals, one key:
 
-- Check a flag → `infrai.flags.is_enabled("errors_flags_metrics_example_checkout", userId)` (`GET /v1/flags/is_enabled/{key}` — key on the path; the helper unwraps the response object's `value` as a boolean)
+- Check a flag → `infrai.flags.is_enabled("new-checkout", userId)` (`GET /v1/flags/is_enabled/{key}` — key on the path, returns a boolean)
 - Count it → `infrai.metrics.report({ type: "counter", name, value, tags })` (`POST /v1/metrics/report` — a counter needs `type`)
 - Capture the failure → `infrai.errors.capture({ message, level, fingerprint, context })` (`POST /v1/errors/capture`)
 

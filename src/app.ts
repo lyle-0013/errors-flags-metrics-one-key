@@ -1,16 +1,18 @@
 import { infrai } from "./infrai.ts";
 
+const CHECKOUT_FLAG = "errors_flags_metrics_example_checkout";
+
 // Day-one observability for one request path: a feature flag picks the code path,
 // a counter metric tallies it, and any exception is captured — all behind one key.
 
 /** Seed the flag once (e.g. at deploy time): create it enabled, default off. */
 export async function setup(): Promise<void> {
-  await infrai.flags.set({ key: "new-checkout", type: "boolean", default_value: false, enabled: true });
+  await infrai.flags.set({ key: CHECKOUT_FLAG, type: "boolean", default_value: false, enabled: true });
 }
 
 export async function handleCheckout(userId: string, amountCents: number): Promise<string> {
   // 1) Feature flag — evaluated server-side (GET /v1/flags/is_enabled/{key}), no client SDK.
-  const useNew = await infrai.flags.is_enabled("new-checkout", userId);
+  const useNew = await infrai.flags.is_enabled(CHECKOUT_FLAG, userId);
   const variant = useNew ? "new" : "legacy";
 
   // 2) Metric — a counter needs a "type"; tag it by variant.
@@ -32,5 +34,7 @@ export async function handleCheckout(userId: string, amountCents: number): Promi
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  handleCheckout("u_1", 0).catch((e) => console.error("captured:", e.message));
+  setup()
+    .then(() => handleCheckout("u_1", 0))
+    .catch((e) => console.error("checkout failed:", e.message));
 }
