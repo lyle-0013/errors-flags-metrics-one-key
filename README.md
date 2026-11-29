@@ -65,3 +65,7 @@ Grab a key at the [Infrai console](https://infrai.cc) — one key and one bill a
 
 **Observability**
 - Capture on the server (`POST /v1/errors/capture`); scrub PII before sending. Flags (`/v1/flags`), metrics (`/v1/metrics`), and logs (`/v1/logs`) are separate modules that share the same key.
+
+## Further reading
+
+- [Small SaaS Custom Metrics Explained for Node.js in 2026 (Push/Pull Checkout Dashboard)](docs/small-saas-custom-metrics-explained-for-node-js-i-1sp8tw.md)
