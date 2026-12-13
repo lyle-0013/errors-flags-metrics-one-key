@@ -68,4 +68,5 @@ Grab a key at the [Infrai console](https://infrai.cc) — one key and one bill a
 
 ## Further reading
 
+- [Node.js Feature Flag Defaults Preserve Pipeline Cost Attribution (After Key Deletion)](docs/node-js-feature-flag-defaults-preserve-pipeline-c-14uz68.md)
 - [Small SaaS Custom Metrics Explained for Node.js in 2026 (Push/Pull Checkout Dashboard)](docs/small-saas-custom-metrics-explained-for-node-js-i-1sp8tw.md)
